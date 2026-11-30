@@ -752,15 +752,6 @@ export default function WorkPage() {
               </div>
 
               <div className="flex items-center gap-3 shrink-0">
-                {activeModalItem.caseStudySlug ? (
-                  <Link
-                    href={`/work/${activeModalItem.caseStudySlug}`}
-                    className="px-5 py-2.5 bg-white hover:bg-neutral-200 text-[#111111] text-xs font-bold uppercase tracking-wider rounded transition-colors inline-flex items-center gap-2 cursor-pointer"
-                  >
-                    <span>View Case Study</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                ) : null}
                 <Link
                   href={`/contact?service=${activeModalItem.primarySlug}&project=${encodeURIComponent(activeModalItem.title)}`}
                   className="px-5 py-2.5 bg-[#E52525] hover:bg-red-700 text-white text-xs font-bold uppercase tracking-wider rounded transition-colors inline-flex items-center gap-2 cursor-pointer"

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { MOCK_PROJECTS } from "@/lib/data";
+import { SelectedWorkGallery } from "@/components/home/SelectedWorkGallery";
 
 const HERO_SERVICES = [
   {
@@ -111,98 +111,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2. SELECTED WORK / PREVIOUS WORK */}
-      <section className="py-14 md:py-16 bg-white">
-        <div className="container mx-auto px-6 max-w-7xl">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-8 md:mb-10">
-            <div>
-              <div className="inline-flex items-center gap-2 text-[#E52525] text-xs sm:text-sm font-bold uppercase tracking-widest mb-2.5">
-                <span className="w-2 h-2 rounded-full bg-[#E52525]" />
-                <span>Previous Work &middot; Portfolio</span>
-              </div>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-black uppercase tracking-tight text-[#111111] leading-tight mb-2">
-                Selected Work
-              </h2>
-              <p className="text-neutral-600 text-sm sm:text-base md:text-lg max-w-2xl">
-                A curated selection of bespoke signage, installations, displays, and branded environments.
-              </p>
-            </div>
-            <Link
-              href="/work"
-              className="hidden md:inline-flex items-center font-bold text-sm uppercase tracking-wider text-[#111111] hover:text-[#E52525] transition-colors group mb-2"
-            >
-              <span>View All Projects</span>
-              <ArrowRight className="ml-2 w-4 h-4 text-[#E52525] group-hover:translate-x-1.5 transition-transform" />
-            </Link>
-          </div>
-
-          {/* Compact 4-Column Grid — Smaller Cards Fitting 8 Projects Cleanly */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {MOCK_PROJECTS.map((project, idx) => {
-              const numStr = String(idx + 1).padStart(2, "0");
-              return (
-                <Link
-                  key={project.id}
-                  href={`/work/${project.slug}`}
-                  className="group relative overflow-hidden rounded-xl bg-[#111111] border border-neutral-800 hover:border-[#E52525] transition-all duration-300 shadow-lg flex flex-col justify-between aspect-[4/3]"
-                >
-                  {/* Authentic Agigraphix Photography */}
-                  <div
-                    className="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105"
-                    style={{ backgroundImage: `url('${project.coverImage}')` }}
-                    role="img"
-                    aria-label={project.title}
-                  />
-
-                  {/* Dark Gradient Scrim */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-black/15 group-hover:from-black group-hover:via-black/50 transition-colors duration-300 z-10" />
-
-                  {/* Subtle top indicator on hover */}
-                  <div className="absolute top-0 left-0 right-0 h-[3px] bg-transparent group-hover:bg-[#E52525] transition-colors duration-300 z-20" />
-
-                  {/* Card Header: Project Number and Location */}
-                  <div className="relative z-20 p-4 flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <span className="text-[#E52525] font-black text-xs tracking-widest font-mono">
-                        {numStr}
-                      </span>
-                      <span className="h-[2px] w-4 bg-[#E52525] group-hover:w-7 transition-all duration-300" />
-                    </div>
-                    <span className="text-white/60 text-[10px] font-bold tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      {project.location.replace(", Mauritius", "")}
-                    </span>
-                  </div>
-
-                  {/* Card Footer: Category, Title, and CTA */}
-                  <div className="relative z-20 p-4 flex flex-col justify-end">
-                    <p className="text-[#E52525] text-[10px] font-bold uppercase tracking-widest mb-1">
-                      {project.category} &middot; {project.industry}
-                    </p>
-
-                    <h3 className="text-sm sm:text-base font-black uppercase tracking-tight text-white mb-2 leading-tight line-clamp-2">
-                      {project.title}
-                    </h3>
-
-                    <div className="inline-flex items-center text-[11px] font-bold uppercase tracking-wider text-white/90 group-hover:text-[#E52525] transition-colors duration-200">
-                      <span>View Project</span>
-                      <ArrowRight className="ml-1 w-3.5 h-3.5 text-[#E52525] group-hover:translate-x-1.5 transition-transform duration-200" />
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-
-          <div className="mt-8 md:hidden">
-            <Link
-              href="/work"
-              className="inline-flex items-center font-bold text-sm uppercase tracking-wider text-[#111111] hover:text-[#E52525] w-full justify-center py-4 border border-gray-200 rounded-lg transition-colors"
-            >
-              View All Projects <ArrowRight className="ml-2 w-4 h-4 text-[#E52525]" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* 2. SELECTED WORK / PREVIOUS WORK GALLERY (Clicking opens category picture slider) */}
+      <SelectedWorkGallery />
 
       {/* 3. FINAL CTA & STATS — Fits exactly with footer in one viewport on desktop */}
       <section className="relative min-h-0 md:h-[calc(100vh-120px)] flex flex-col justify-center items-center py-6 sm:py-8 bg-agigraphix-black text-center overflow-hidden">
