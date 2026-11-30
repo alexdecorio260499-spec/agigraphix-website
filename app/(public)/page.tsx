@@ -122,8 +122,9 @@ export default function Home() {
         />
         <div className="absolute inset-0 z-0 bg-gradient-to-t from-agigraphix-black to-transparent" />
         
-        <div className="container mx-auto px-6 max-w-7xl relative z-10 flex flex-col items-center justify-center">
-          <div className="mb-6 sm:mb-8 w-full max-w-3xl mx-auto">
+        {/* Compact, focused container (max-w-2xl) */}
+        <div className="container mx-auto px-6 max-w-2xl relative z-10 flex flex-col items-center justify-center">
+          <div className="mb-6 sm:mb-8 w-full max-w-xl mx-auto">
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black uppercase tracking-tighter text-white mb-2 leading-tight">
               Have a project <br /> in mind?
             </h2>
@@ -139,17 +140,17 @@ export default function Home() {
           </div>
 
           <div className="w-full border-t border-white/20 pt-4 sm:pt-6">
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-center sm:text-left">
               {[
                 { stat: "25+ YEARS", desc: "Industry experience" },
                 { stat: "BESPOKE", desc: "Tailored to your project" },
                 { stat: "IN-HOUSE PRODUCTION", desc: "From concept to finished product" },
                 { stat: "PRECISION", desc: "Modern equipment & techniques" },
               ].map((item, i) => (
-                <div key={i} className="text-center md:text-left">
-                  <div className="w-7 h-0.5 bg-agigraphix-red mb-1.5 mx-auto md:mx-0" />
-                  <h3 className="text-sm sm:text-base font-bold uppercase tracking-wide mb-0.5 text-white">{item.stat}</h3>
-                  <p className="text-[11px] sm:text-xs text-white/60">{item.desc}</p>
+                <div key={i} className="text-center sm:text-left">
+                  <div className="w-7 h-0.5 bg-agigraphix-red mb-1.5 mx-auto sm:mx-0" />
+                  <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wide mb-0.5 text-white leading-tight">{item.stat}</h3>
+                  <p className="text-[10px] sm:text-xs text-white/60 leading-snug">{item.desc}</p>
                 </div>
               ))}
             </div>
