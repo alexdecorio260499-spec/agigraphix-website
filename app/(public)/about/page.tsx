@@ -8,12 +8,6 @@ export default function AboutPage() {
     <div className="bg-white min-h-screen">
       {/* Hero */}
       <section className="relative min-h-[calc(100vh-88px)] flex flex-col justify-center overflow-hidden bg-agigraphix-black text-white py-16 md:py-24">
-        <div 
-          className="absolute inset-0 z-0 bg-cover bg-top bg-no-repeat opacity-35 transition-opacity duration-700"
-          style={{ backgroundImage: "url('/images/agigraphix-headquarters-8k.webp')" }}
-          aria-hidden="true"
-        />
-        <div className="absolute inset-0 z-0 bg-gradient-to-t from-agigraphix-black via-agigraphix-black/85 to-agigraphix-black/40" />
         <div className="container mx-auto px-6 max-w-7xl relative z-10">
           <div className="inline-flex items-center gap-2 text-agigraphix-red text-xs sm:text-sm font-bold uppercase tracking-widest mb-4">
             <span className="w-2 h-2 rounded-full bg-agigraphix-red" />
