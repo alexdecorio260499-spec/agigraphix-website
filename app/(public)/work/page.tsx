@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useEffect, useCallback } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronLeft, ChevronRight, X, Maximize2, Sparkles, Filter } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, X, Maximize2, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { MOCK_PROJECTS, Project } from "@/lib/data";
 import { SERVICE_PRODUCTS, ServiceProduct } from "@/lib/service-products";
@@ -377,45 +377,38 @@ export default function WorkPage() {
         <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-6 shadow-sm space-y-4">
           
           {/* Primary Filters (Service Level) */}
-          <div>
-            <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-400 mb-2.5 flex items-center gap-1.5">
-              <Filter className="w-3.5 h-3.5 text-[#E52525]" />
-              <span>Step 1: Select Service Category</span>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {PRIMARY_FILTERS.map((f) => {
-                const isSelected = activePrimary === f.id;
-                return (
-                  <button
-                    key={f.id}
-                    onClick={() => handlePrimaryChange(f.id)}
-                    className={cn(
-                      "px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold tracking-wider uppercase transition-all duration-200 cursor-pointer border",
-                      isSelected
-                        ? "bg-[#111111] text-white border-[#111111] shadow-md"
-                        : "bg-neutral-50 text-neutral-700 hover:bg-neutral-100 border-gray-200"
-                    )}
-                  >
-                    {f.label}
-                  </button>
-                );
-              })}
-            </div>
+          <div className="flex flex-wrap gap-2">
+            {PRIMARY_FILTERS.map((f) => {
+              const isSelected = activePrimary === f.id;
+              return (
+                <button
+                  key={f.id}
+                  onClick={() => handlePrimaryChange(f.id)}
+                  className={cn(
+                    "px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold tracking-wider uppercase transition-all duration-200 cursor-pointer border",
+                    isSelected
+                      ? "bg-[#111111] text-white border-[#111111] shadow-md"
+                      : "bg-neutral-50 text-neutral-700 hover:bg-neutral-100 border-gray-200"
+                  )}
+                >
+                  {f.label}
+                </button>
+              );
+            })}
           </div>
 
           {/* Secondary Filters (Subcategory / Capability Level) */}
           <div className="pt-3 border-t border-gray-100">
-            <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-400 mb-2 flex items-center justify-between">
-              <span>Step 2: Filter by Detailed Capability ({filteredItems.length} matching)</span>
-              {activeSub !== "all" && (
+            {activeSub !== "all" && (
+              <div className="flex justify-end mb-2">
                 <button
                   onClick={() => setActiveSub("all")}
                   className="text-xs text-[#E52525] hover:underline font-semibold cursor-pointer lowercase"
                 >
                   reset sub-filter
                 </button>
-              )}
-            </div>
+              </div>
+            )}
             <div className="flex flex-wrap gap-1.5 sm:gap-2">
               {currentSubFilters.map((sub) => {
                 const isSelected = activeSub === sub.id;
