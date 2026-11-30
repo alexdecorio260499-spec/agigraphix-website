@@ -37,15 +37,14 @@ export default function Home() {
     <>
       {/* 1. HERO SECTION */}
       <section className="relative min-h-[calc(100vh-88px)] flex flex-col justify-between overflow-hidden bg-agigraphix-black text-white">
-        {/* Full-width Photographic Background: Agigraphix Headquarters */}
+        {/* Full-width Photographic Background: Agigraphix Headquarters (Zoomed out & fitted) */}
         <div 
-          className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-60 scale-100 transition-transform duration-1000 ease-out"
-          style={{ backgroundImage: "url('/images/agigraphix-headquarters.webp')" }}
+          className="absolute inset-0 z-0 bg-contain bg-center bg-no-repeat opacity-75 transition-opacity duration-700"
+          style={{ backgroundImage: "url('/images/agigraphix-headquarters-feathered.webp')" }}
           aria-hidden="true"
         />
-        {/* Subtle architectural gradient overlay ensuring text readability without hiding the building */}
-        <div className="absolute inset-0 z-0 bg-agigraphix-black/45" />
-        <div className="absolute inset-0 z-0 bg-gradient-to-t from-agigraphix-black via-transparent to-agigraphix-black/40" />
+        {/* Subtle directional gradient ensuring text readability while keeping the building clearly visible */}
+        <div className="absolute inset-0 z-0 bg-gradient-to-b from-agigraphix-black/60 via-transparent to-agigraphix-black/80 pointer-events-none" />
         
         <div className="container mx-auto px-6 max-w-7xl relative z-10 flex flex-col justify-between h-full flex-grow">
           {/* Centered between Header (top) and Services Section (bottom) */}
