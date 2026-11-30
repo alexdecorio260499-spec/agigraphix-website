@@ -10,7 +10,7 @@ export default function AboutPage() {
       <section className="relative min-h-[calc(100vh-88px)] flex flex-col justify-center overflow-hidden bg-agigraphix-black text-white py-16 md:py-24">
         <div 
           className="absolute inset-0 z-0 bg-cover bg-top bg-no-repeat opacity-35 transition-opacity duration-700"
-          style={{ backgroundImage: "url('/images/agigraphix-headquarters.webp')" }}
+          style={{ backgroundImage: "url('/images/agigraphix-headquarters-8k.webp')" }}
           aria-hidden="true"
         />
         <div className="absolute inset-0 z-0 bg-gradient-to-t from-agigraphix-black via-agigraphix-black/85 to-agigraphix-black/40" />
@@ -43,7 +43,7 @@ export default function AboutPage() {
             <div className="lg:col-span-7">
               <div className="relative overflow-hidden rounded-2xl shadow-2xl border border-neutral-200 group bg-neutral-900">
                 <img
-                  src="/images/agigraphix-headquarters.webp"
+                  src="/images/agigraphix-headquarters-8k.webp"
                   alt="Agigraphix Headquarters and Fabrication Studio in Mauritius"
                   className="w-full h-auto object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
