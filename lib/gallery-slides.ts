@@ -54,6 +54,52 @@ export function mapProjectCategoryToKey(category: string): ServiceCategoryKey {
   return "signage";
 }
 
+// Extract true brand/client name from the title
+export function extractBrandFromTitle(title: string, fallback?: string): string | undefined {
+  const quoteMatch = title.match(/['"]([^'"]{2,30})['"]/);
+  if (quoteMatch && quoteMatch[1]) {
+    return quoteMatch[1];
+  }
+  const knownBrands = [
+    "Sanex",
+    "Africa Re",
+    "Indian Ocean Conference",
+    "Standard Chartered",
+    "Pidilite",
+    "UTMB",
+    "Bentley",
+    "LOLO Hyper",
+    "Emirates",
+    "Rogers Capital",
+    "ABC Group",
+    "ABC Centre",
+    "Mitsubishi Motors",
+    "Salitos",
+    "Goldcar",
+    "CeraVe",
+    "HAMC",
+    "Alalila",
+    "AVIS",
+    "Kia",
+    "Hyundai",
+    "Sofap",
+    "Permoglaze",
+    "McDonald",
+    "Kraft it",
+    "Garnier",
+    "Colgate",
+    "HODA",
+    "Chanel",
+    "Jetour",
+  ];
+  for (const b of knownBrands) {
+    if (title.toLowerCase().includes(b.toLowerCase())) {
+      return b;
+    }
+  }
+  return fallback;
+}
+
 const VEHICLE_WRAPPING_SLIDES: CategorySlide[] = [
   {
     id: "wrap-fleet-1",
@@ -61,6 +107,7 @@ const VEHICLE_WRAPPING_SLIDES: CategorySlide[] = [
     category: "Large Format Printing",
     categorySlug: "large-format-printing",
     image: "/images/AGIGRAPHIX IMAGES/WRAPPING/IMG-20201030-WA0000.jpg",
+    client: "Fleet Graphics",
     location: "Rose-Hill, Mauritius",
   },
   {
@@ -69,6 +116,7 @@ const VEHICLE_WRAPPING_SLIDES: CategorySlide[] = [
     category: "Large Format Printing",
     categorySlug: "large-format-printing",
     image: "/images/AGIGRAPHIX IMAGES/WRAPPING/IMG-20201030-WA0001.jpg",
+    client: "Commercial Fleet",
     location: "Pailles, Mauritius",
   },
   {
@@ -77,6 +125,7 @@ const VEHICLE_WRAPPING_SLIDES: CategorySlide[] = [
     category: "Large Format Printing",
     categorySlug: "large-format-printing",
     image: "/images/AGIGRAPHIX IMAGES/WRAPPING/IMG-20201030-WA0002.jpg",
+    client: "Fleet Livery",
     location: "Mauritius",
   },
   {
@@ -85,6 +134,7 @@ const VEHICLE_WRAPPING_SLIDES: CategorySlide[] = [
     category: "Large Format Printing",
     categorySlug: "large-format-printing",
     image: "/images/AGIGRAPHIX IMAGES/WRAPPING/IMG-20201030-WA0003.jpg",
+    client: "Commercial Logistics",
     location: "Mauritius",
   },
   {
@@ -93,6 +143,7 @@ const VEHICLE_WRAPPING_SLIDES: CategorySlide[] = [
     category: "Large Format Printing",
     categorySlug: "large-format-printing",
     image: "/images/AGIGRAPHIX IMAGES/WRAPPING/IMG-20201214-WA0005.jpg",
+    client: "Workshop Bay",
     location: "Rose-Hill Workshop",
   },
 ];
@@ -109,7 +160,7 @@ export function getCategorySlides(categoryKey: ServiceCategoryKey): CategorySlid
   );
 
   for (const p of categoryProjects) {
-    // Add cover image
+    // Add cover image with its accurate project title & client
     if (!seenImages.has(p.coverImage)) {
       seenImages.add(p.coverImage);
       slides.push({
@@ -124,18 +175,20 @@ export function getCategorySlides(categoryKey: ServiceCategoryKey): CategorySlid
       });
     }
 
-    // Add gallery images for this project
+    // Add gallery images with their actual individual image content & true brand!
     p.galleryImages.forEach((img, idx) => {
       if (!seenImages.has(img)) {
         seenImages.add(img);
-        const subService = p.services[idx] || "Installation Detail";
+        const sp = SERVICE_PRODUCTS.find((item) => item.image === img);
+        const slideTitle = sp?.title || `${p.title} · Installation Detail`;
+        const slideClient = extractBrandFromTitle(slideTitle, p.client);
         slides.push({
           id: `proj-${p.id}-gal-${idx}`,
-          title: `${p.title} · ${subService}`,
+          title: slideTitle,
           category: meta.label,
           categorySlug: categoryKey,
           image: img,
-          client: p.client,
+          client: slideClient,
           location: p.location,
           projectId: p.id,
         });
@@ -161,12 +214,14 @@ export function getCategorySlides(categoryKey: ServiceCategoryKey): CategorySlid
   for (const item of fabricationItems) {
     if (!seenImages.has(item.image)) {
       seenImages.add(item.image);
+      const itemClient = extractBrandFromTitle(item.title);
       slides.push({
         id: `prod-${item.id}`,
         title: item.title,
         category: meta.label,
         categorySlug: categoryKey,
         image: item.image,
+        client: itemClient,
       });
     }
   }
