@@ -46,25 +46,29 @@ const HERO_SERVICES: HeroService[] = [
 export function HeroSection() {
   const heroRef = useRef<HTMLElement>(null);
   const cardsRef = useRef<HTMLDivElement>(null);
-  const [midpoint, setMidpoint] = useState<number | null>(null);
+  const [containerHeight, setContainerHeight] = useState<number | null>(null);
 
   useEffect(() => {
-    const updateMidpoint = () => {
+    const updateDimensions = () => {
       if (cardsRef.current && heroRef.current) {
         const heroRect = heroRef.current.getBoundingClientRect();
         const cardsRect = cardsRef.current.getBoundingClientRect();
-        // Distance from top of hero down to the exact vertical middle of the 4 service cards
-        const calculatedMidpoint = cardsRect.top - heroRect.top + cardsRect.height / 2;
-        setMidpoint(Math.round(calculatedMidpoint));
+        // Midpoint of the 4 service cards relative to hero top
+        const cardMidpoint = cardsRect.top - heroRect.top + cardsRect.height / 2;
+        // Natural full-height of the 8K building image (aspect ratio: 7680 / 2280 = 3.3684)
+        const naturalBuildingHeight = window.innerWidth / 3.3684;
+        // Make sure the container accommodates the whole building down to the service cards midpoint
+        const optimalHeight = Math.max(cardMidpoint, naturalBuildingHeight);
+        setContainerHeight(Math.round(optimalHeight));
       }
     };
 
-    updateMidpoint();
-    window.addEventListener("resize", updateMidpoint);
+    updateDimensions();
+    window.addEventListener("resize", updateDimensions);
 
     let observer: ResizeObserver | null = null;
     if (typeof ResizeObserver !== "undefined" && heroRef.current) {
-      observer = new ResizeObserver(updateMidpoint);
+      observer = new ResizeObserver(updateDimensions);
       observer.observe(heroRef.current);
       if (cardsRef.current) {
         observer.observe(cardsRef.current);
@@ -72,7 +76,7 @@ export function HeroSection() {
     }
 
     return () => {
-      window.removeEventListener("resize", updateMidpoint);
+      window.removeEventListener("resize", updateDimensions);
       if (observer) observer.disconnect();
     };
   }, []);
@@ -80,44 +84,44 @@ export function HeroSection() {
   return (
     <section
       ref={heroRef}
-      className="relative min-h-[calc(100vh-72px)] md:min-h-[calc(100vh-76px)] flex flex-col justify-center overflow-hidden bg-agigraphix-black text-white py-10 sm:py-12 md:py-14"
+      className="relative min-h-[calc(100vh-72px)] md:min-h-[calc(100vh-76px)] flex flex-col justify-center overflow-hidden bg-agigraphix-black text-white pt-8 sm:pt-10 md:pt-12 pb-10 sm:pb-12 md:pb-14"
     >
-      {/* 8K Agigraphix Headquarters Photo: Ends exactly at the middle of the 4 services squares */}
+      {/* 8K Agigraphix Headquarters Photo: Whole building fully visible, ending at the 4 service squares */}
       <div
         className="absolute top-0 left-0 right-0 z-0 overflow-hidden pointer-events-none transition-[height] duration-300 ease-out"
         style={{
-          height: midpoint ? `${midpoint}px` : "calc(100% - 100px)",
+          height: containerHeight ? `${containerHeight}px` : "max(55vh, calc(100vw / 3.3684))",
         }}
         aria-hidden="true"
       >
-        {/* Pristine 8K Resolution Image with Natural Framing */}
+        {/* Whole Building Visible: 100% width, proportional height, no cropping */}
         <div
-          className="w-full h-full bg-cover bg-top bg-no-repeat transition-opacity duration-700"
+          className="w-full h-full bg-[length:100%_auto] bg-top bg-no-repeat transition-all duration-700 opacity-95"
           style={{
             backgroundImage: "url('/images/agigraphix-headquarters-8k.webp')",
           }}
         />
 
-        {/* Scrim Gradient: Clean dark protection on top for text readability, fading seamlessly into pure black right at the midpoint */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 via-50% to-agigraphix-black pointer-events-none" />
+        {/* Transparent atmospheric overlay: light tint on top for text contrast, completely clear across the building facade, smooth blend at the ground */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/15 via-55% to-agigraphix-black/90 pointer-events-none" />
       </div>
 
       <div className="container mx-auto px-6 max-w-7xl relative z-10 w-full flex flex-col items-center">
         {/* Headline & Taglines */}
         <div className="w-full max-w-3xl mx-auto text-center flex flex-col items-center mb-6 sm:mb-8 md:mb-10">
           {/* Headline */}
-          <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-black text-white tracking-tighter uppercase leading-[0.95] mb-3.5 text-center drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-black text-white tracking-tighter uppercase leading-[0.95] mb-3.5 text-center drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)] drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
             We Make <br />
             Brands <span className="text-agigraphix-red">Visible.</span>
           </h1>
 
           {/* Established Tagline */}
-          <p className="text-white/95 text-base sm:text-lg md:text-xl font-medium leading-relaxed max-w-2xl mx-auto text-center mb-2 drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
+          <p className="text-white text-base sm:text-lg md:text-xl font-medium leading-relaxed max-w-2xl mx-auto text-center mb-2 drop-shadow-[0_2px_14px_rgba(0,0,0,0.95)]">
             Established in 2001, Agigraphix has grown into Mauritius&apos;s premier visual communication and fabrication studio.
           </p>
 
           {/* Introductory Paragraph */}
-          <p className="text-white/85 text-sm sm:text-base md:text-lg font-normal leading-relaxed max-w-2xl mx-auto text-center drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
+          <p className="text-white/90 text-sm sm:text-base md:text-lg font-normal leading-relaxed max-w-2xl mx-auto text-center drop-shadow-[0_2px_14px_rgba(0,0,0,0.95)]">
             From bespoke signage and large-format printing to displays and branded environments, we turn ideas into physical experiences.
           </p>
         </div>
