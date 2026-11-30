@@ -180,11 +180,162 @@ const WRAPPING_ITEMS: PortfolioItem[] = [
   }
 ];
 
-const ALL_PORTFOLIO_ITEMS: PortfolioItem[] = [
+// Heuristic to group photos from the same client/installation shoot so they are never placed consecutively
+function getProjectCluster(item: PortfolioItem): string {
+  const t = item.title.toLowerCase();
+  const img = item.image.toLowerCase();
+
+  const patterns: [RegExp, string][] = [
+    [/pharmacy|pharmacie|prescriptions|dermocosmetics|health & wellbeing|florielle|artdeco/, "shoot-pharmacy"],
+    [/sanex/, "shoot-sanex"],
+    [/garnier/, "shoot-garnier"],
+    [/kitkat|break your zoo/, "shoot-kitkat"],
+    [/permoglaze|sofap|swatch/, "shoot-sofap"],
+    [/archipel|gallery lightbox|twin vertical illuminated/, "shoot-archipel"],
+    [/hamc/, "shoot-hamc"],
+    [/rogers/, "shoot-rogers"],
+    [/indian ocean/, "shoot-indian-ocean"],
+    [/utmb|hoka/, "shoot-utmb"],
+    [/mcdonald|fifa world cup/, "shoot-mcdonalds"],
+    [/botanical/, "shoot-botanical"],
+    [/emirates/, "shoot-emirates"],
+    [/avis|budget/, "shoot-avis-budget"],
+    [/europcar|goldcar/, "shoot-europcar"],
+    [/colgate/, "shoot-colgate"],
+    [/kraft it/, "shoot-kraft"],
+    [/kentucky|kfc/, "shoot-kfc"],
+    [/on my way/, "shoot-onmyway"],
+    [/stories/, "shoot-stories"],
+    [/lottotech/, "shoot-lottotech"],
+    [/noel|christmas/, "shoot-noel"],
+    [/chanel/, "shoot-chanel"],
+    [/bentley/, "shoot-bentley"],
+    [/hyundai/, "shoot-hyundai"],
+    [/gac|aion/, "shoot-gac"],
+    [/jetour/, "shoot-jetour"],
+    [/mitsubishi/, "shoot-mitsubishi"],
+    [/tribeca/, "shoot-tribeca"],
+    [/bagatelle/, "shoot-bagatelle"],
+    [/winners/, "shoot-winners"],
+    [/cerave/, "shoot-cerave"],
+    [/flame/, "shoot-flame"],
+    [/3d 'r' sculpture/, "shoot-r-sculpture"],
+    [/golf/, "shoot-golf"],
+    [/lux\*|alalila/, "shoot-lux"],
+  ];
+
+  for (const [regex, key] of patterns) {
+    if (regex.test(t) || regex.test(img)) {
+      return key;
+    }
+  }
+
+  if (img.includes("wrapping") || item.subCategory === "vehicle-wrapping") {
+    if (img.includes("20201030")) return "shoot-wrap-20201030";
+    if (img.includes("20201214")) return "shoot-wrap-20201214";
+    if (img.includes("20190905")) return "shoot-wrap-20190905";
+    return `wrap-${item.id}`;
+  }
+
+  const quoteMatch = t.match(/'([^']+)'/);
+  if (quoteMatch && quoteMatch[1].length >= 2) {
+    return `brand-${quoteMatch[1].replace(/\s+/g, "-")}`;
+  }
+
+  return `unique-${item.id}`;
+}
+
+function createSeededRandom(seed: number) {
+  let state = seed;
+  return () => {
+    state |= 0;
+    state = (state + 0x6d2b79f5) | 0;
+    let t = Math.imul(state ^ (state >>> 15), 1 | state);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function randomizeAndDecluster(rawItems: PortfolioItem[], seedOffset = 0): PortfolioItem[] {
+  const rand = createSeededRandom(20261201 + seedOffset);
+
+  const seenImages = new Set<string>();
+  const uniqueItems: PortfolioItem[] = [];
+  for (const item of rawItems) {
+    if (!seenImages.has(item.image)) {
+      seenImages.add(item.image);
+      uniqueItems.push(item);
+    }
+  }
+
+  // Initial seeded Fisher-Yates shuffle
+  const shuffled = [...uniqueItems];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+
+  // Group and score candidates to strictly separate matching shoots and subcategories
+  const pool = shuffled.map((item) => ({
+    item,
+    cluster: getProjectCluster(item),
+  }));
+  const result: PortfolioItem[] = [];
+  const recentClusters: string[] = [];
+  const recentSubs: string[] = [];
+  const recentPrimaries: string[] = [];
+
+  while (pool.length > 0) {
+    let bestIdx = 0;
+    let bestScore = -Infinity;
+
+    for (let i = 0; i < pool.length; i++) {
+      const candidate = pool[i];
+      let score = rand() * 0.5;
+
+      const clusterPos = recentClusters.lastIndexOf(candidate.cluster);
+      if (clusterPos !== -1) {
+        const distance = recentClusters.length - clusterPos;
+        score -= (12 - Math.min(distance, 11)) * 100;
+      }
+
+      const subPos = recentSubs.lastIndexOf(candidate.item.subCategory);
+      if (subPos !== -1) {
+        const distance = recentSubs.length - subPos;
+        score -= (5 - Math.min(distance, 4)) * 15;
+      }
+
+      if (recentPrimaries.length > 0 && recentPrimaries[recentPrimaries.length - 1] === candidate.item.primarySlug) {
+        score -= 8;
+      }
+
+      if (score > bestScore) {
+        bestScore = score;
+        bestIdx = i;
+      }
+    }
+
+    const chosen = pool.splice(bestIdx, 1)[0];
+    result.push(chosen.item);
+
+    recentClusters.push(chosen.cluster);
+    if (recentClusters.length > 12) recentClusters.shift();
+
+    recentSubs.push(chosen.item.subCategory);
+    if (recentSubs.length > 4) recentSubs.shift();
+
+    recentPrimaries.push(chosen.item.primarySlug);
+    if (recentPrimaries.length > 2) recentPrimaries.shift();
+  }
+
+  return result;
+}
+
+const ALL_PORTFOLIO_ITEMS: PortfolioItem[] = randomizeAndDecluster([
   ...CASE_STUDY_ITEMS,
   ...WRAPPING_ITEMS,
   ...FABRICATION_ITEMS,
-];
+]);
 
 // Primary Category Tabs
 const PRIMARY_FILTERS = [
@@ -260,9 +411,13 @@ export default function WorkPage() {
     setVisibleCount(24);
   };
 
-  // Filtered dataset
+  // Filtered dataset (re-dispersed cleanly so same-shoot photos never cluster after filtering)
   const filteredItems = useMemo(() => {
-    return ALL_PORTFOLIO_ITEMS.filter((item) => {
+    if (activePrimary === "all" && activeSub === "all") {
+      return ALL_PORTFOLIO_ITEMS;
+    }
+
+    const matches = ALL_PORTFOLIO_ITEMS.filter((item) => {
       // 1. Primary Filter Match
       if (activePrimary !== "all" && item.primarySlug !== activePrimary) {
         return false;
@@ -309,6 +464,8 @@ export default function WorkPage() {
 
       return item.subCategory === activeSub;
     });
+
+    return randomizeAndDecluster(matches, activePrimary.length + activeSub.length);
   }, [activePrimary, activeSub]);
 
   const displayedItems = useMemo(() => {

@@ -105,7 +105,7 @@ export function StartProjectForm() {
 
   if (isSubmitted) {
     return (
-      <div className="bg-white border border-gray-200 rounded-2xl p-8 sm:p-14 lg:p-16 text-center shadow-2xl relative overflow-hidden text-[#111111]">
+      <div className="bg-white border border-gray-200 rounded-2xl p-8 sm:p-14 lg:p-16 text-center shadow-xl shadow-black/[0.06] relative overflow-hidden text-[#111111]">
         {/* Subtle red corner wash */}
         <div className="absolute top-0 right-0 w-64 h-64 bg-[#E52525]/5 rounded-bl-full pointer-events-none blur-2xl" />
 
@@ -139,7 +139,7 @@ export function StartProjectForm() {
   }
 
   return (
-    <div className="bg-white border border-gray-200 rounded-2xl p-8 sm:p-10 lg:p-12 shadow-2xl relative overflow-hidden text-[#111111]">
+    <div className="bg-white border border-gray-200 rounded-2xl p-8 sm:p-10 lg:p-12 shadow-xl shadow-black/[0.06] relative overflow-hidden text-[#111111]">
       {/* Subtle corner light wash */}
       <div className="absolute top-0 right-0 w-64 h-64 bg-[#E52525]/[0.03] rounded-bl-full pointer-events-none transition-all duration-500" />
 

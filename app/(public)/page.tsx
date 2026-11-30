@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { MOCK_PROJECTS } from "@/lib/data";
 
 const HERO_SERVICES = [
   {
@@ -36,46 +37,46 @@ export default function Home() {
   return (
     <>
       {/* 1. HERO SECTION */}
-      <section className="relative min-h-[calc(100vh-88px)] flex flex-col justify-between overflow-hidden bg-agigraphix-black text-white">
-        {/* Full-width Photographic Background: Agigraphix Headquarters (Zoomed out & fitted) */}
+      <section className="relative min-h-[calc(100vh-60px)] md:min-h-[calc(100vh-64px)] flex flex-col justify-between overflow-hidden bg-agigraphix-black text-white">
+        {/* Full-width Photographic Background: Agigraphix Headquarters (Flush top, zoomed out & fitted) */}
         <div 
-          className="absolute inset-0 z-0 bg-contain bg-center bg-no-repeat opacity-75 transition-opacity duration-700"
+          className="absolute inset-0 z-0 bg-[length:140%_auto] sm:bg-contain bg-top bg-no-repeat opacity-80 transition-opacity duration-700"
           style={{ backgroundImage: "url('/images/agigraphix-headquarters-feathered.webp')" }}
           aria-hidden="true"
         />
-        {/* Subtle directional gradient ensuring text readability while keeping the building clearly visible */}
-        <div className="absolute inset-0 z-0 bg-gradient-to-b from-agigraphix-black/60 via-transparent to-agigraphix-black/80 pointer-events-none" />
+        {/* Subtle scrim behind text and smooth fade into bottom black without covering top building */}
+        <div className="absolute inset-0 z-0 bg-gradient-to-b from-black/15 via-black/35 to-agigraphix-black pointer-events-none" />
         
         <div className="container mx-auto px-6 max-w-7xl relative z-10 flex flex-col justify-between h-full flex-grow">
           {/* Centered between Header (top) and Services Section (bottom) */}
-          <div className="flex-1 flex flex-col items-center justify-center py-8 sm:py-12 md:py-14 lg:py-16">
+          <div className="flex-1 flex flex-col items-center justify-center py-6 sm:py-8 md:py-10">
             <div className="w-full max-w-3xl mx-auto text-center flex flex-col items-center">
               {/* Headline */}
-              <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-black text-white tracking-tighter uppercase leading-[0.95] mb-4 text-center">
+              <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-black text-white tracking-tighter uppercase leading-[0.95] mb-3.5 text-center drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
                 We Make <br />
                 Brands <span className="text-agigraphix-red">Visible.</span>
               </h1>
 
               {/* Established Tagline */}
-              <p className="text-white/90 text-base sm:text-lg md:text-xl font-normal leading-relaxed max-w-2xl mx-auto text-center mb-3">
+              <p className="text-white/95 text-base sm:text-lg md:text-xl font-medium leading-relaxed max-w-2xl mx-auto text-center mb-2 drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
                 Established in 2001, Agigraphix has grown into Mauritius&apos;s premier visual communication and fabrication studio.
               </p>
 
               {/* Introductory Paragraph */}
-              <p className="text-white/75 text-sm sm:text-base md:text-lg font-normal leading-relaxed max-w-2xl mx-auto text-center">
+              <p className="text-white/85 text-sm sm:text-base md:text-lg font-normal leading-relaxed max-w-2xl mx-auto text-center drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
                 From bespoke signage and large-format printing to displays and branded environments, we turn ideas into physical experiences.
               </p>
             </div>
           </div>
 
-          {/* Bottom: Four Horizontal Service Squares */}
-          <div className="w-full pb-6 sm:pb-8 md:pb-10 lg:pb-12">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-4 xl:gap-5">
+          {/* Bottom: Four Compact Horizontal Service Cards */}
+          <div className="w-full pb-5 sm:pb-6 md:pb-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
               {HERO_SERVICES.map((service, idx) => (
                 <Link
                   key={idx}
                   href={service.link}
-                  className="group relative flex flex-col justify-between p-5 sm:p-6 rounded-xl bg-neutral-900 border border-white/25 hover:border-agigraphix-red transition-all duration-300 shadow-2xl shadow-black/80 ring-1 ring-white/10 hover:-translate-y-1 overflow-hidden aspect-square"
+                  className="group relative flex flex-col justify-between p-4 sm:p-5 rounded-xl bg-neutral-900 border border-white/25 hover:border-agigraphix-red transition-all duration-300 shadow-2xl shadow-black/80 ring-1 ring-white/10 hover:-translate-y-1 overflow-hidden min-h-[150px] sm:min-h-[160px] lg:aspect-[16/10]"
                 >
                   {/* Authentic Service Project Photo Background - High Visibility */}
                   <div 
@@ -84,23 +85,23 @@ export default function Home() {
                     aria-hidden="true"
                   />
                   {/* Targeted gradient scrim: darker at bottom for text, clear across image */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/15 z-0 transition-opacity duration-300 group-hover:from-black/95 group-hover:via-black/25" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-black/15 z-0 transition-opacity duration-300 group-hover:from-black group-hover:via-black/30" />
 
                   {/* Subtle top indicator on hover */}
                   <div className="absolute top-0 left-0 right-0 h-[3px] bg-transparent group-hover:bg-agigraphix-red transition-colors z-10" />
                   
                   <div className="relative z-10 flex flex-col justify-between h-full">
                     <div>
-                      <h3 className="text-base sm:text-lg font-black uppercase tracking-wide text-white drop-shadow-md mb-2 leading-tight">
+                      <h3 className="text-sm sm:text-base font-black uppercase tracking-wide text-white drop-shadow-md mb-1 leading-tight">
                         {service.title}
                       </h3>
                       
-                      <p className="text-xs sm:text-sm text-white/90 leading-relaxed drop-shadow line-clamp-3">
+                      <p className="text-xs text-white/90 leading-snug drop-shadow line-clamp-2">
                         {service.tagline}
                       </p>
                     </div>
 
-                    <div className="pt-3 border-t border-white/20 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-white group-hover:text-agigraphix-red transition-colors drop-shadow">
+                    <div className="pt-2.5 mt-2 border-t border-white/20 flex items-center justify-between text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white group-hover:text-agigraphix-red transition-colors drop-shadow">
                       <span>{service.cta}</span>
                       <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1.5 transition-transform" />
                     </div>
@@ -113,18 +114,18 @@ export default function Home() {
       </section>
 
       {/* 2. SELECTED WORK / PREVIOUS WORK */}
-      <section className="py-16 md:py-20 bg-white">
+      <section className="py-14 md:py-16 bg-white">
         <div className="container mx-auto px-6 max-w-7xl">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-10 md:mb-12">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-8 md:mb-10">
             <div>
-              <div className="inline-flex items-center gap-2 text-[#E52525] text-xs sm:text-sm font-bold uppercase tracking-widest mb-3">
+              <div className="inline-flex items-center gap-2 text-[#E52525] text-xs sm:text-sm font-bold uppercase tracking-widest mb-2.5">
                 <span className="w-2 h-2 rounded-full bg-[#E52525]" />
                 <span>Previous Work &middot; Portfolio</span>
               </div>
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-black uppercase tracking-tight text-[#111111] leading-tight mb-3">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-black uppercase tracking-tight text-[#111111] leading-tight mb-2">
                 Selected Work
               </h2>
-              <p className="text-neutral-600 text-base md:text-lg max-w-2xl">
+              <p className="text-neutral-600 text-sm sm:text-base md:text-lg max-w-2xl">
                 A curated selection of bespoke signage, installations, displays, and branded environments.
               </p>
             </div>
@@ -137,113 +138,61 @@ export default function Home() {
             </Link>
           </div>
 
-          {/* Modular Asymmetric Grid — Matching Our Services UI/Feel & Compact Scale */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 sm:gap-5">
-            {[
-              {
-                number: "01",
-                title: "LUX* & Coastal Resort Signage",
-                category: "Signage · Hospitality",
-                location: "Grand Baie, Mauritius",
-                description: "Complete external and internal architectural signage solution, precision-cut stone wall lettering, and illuminated wayfinding.",
-                image: "/images/AGIGRAPHIX_WEBSITE_ASSETS/01_SIGNAGE/Cut_Out_Letters/signage-cut-out-letters-005.webp",
-                slug: "lux-grand-baie-signage",
-                gridClasses: "col-span-1 min-h-[340px] md:col-start-1 md:col-span-2 md:row-start-1 md:min-h-[400px] lg:col-start-1 lg:col-span-7 lg:row-start-1 lg:row-span-2 lg:min-h-[470px] xl:min-h-[490px]",
-                isLargeTitle: true,
-              },
-              {
-                number: "02",
-                title: "Tribeca Central Retail & Food Court",
-                category: "Large Format Printing · Retail",
-                location: "Trianon, Mauritius",
-                description: "Large-format printing, illuminated overhead food court lightboxes, and custom acrylic fabrication across major retail corridors.",
-                image: "/images/AGIGRAPHIX_WEBSITE_ASSETS/01_SIGNAGE/Luminous/signage-luminous-011.webp",
-                slug: "tribeca-mall-retail",
-                gridClasses: "col-span-1 min-h-[250px] md:col-start-1 md:col-span-1 md:row-start-2 md:min-h-[250px] lg:col-start-8 lg:col-span-5 lg:row-start-1 lg:row-span-1 lg:min-h-[225px] xl:min-h-[235px]",
-                isLargeTitle: false,
-              },
-              {
-                number: "03",
-                title: "Rogers Capital & Corporate HQ",
-                category: "Displays & Fabrication · Corporate",
-                location: "Port Louis & Ebene, Mauritius",
-                description: "Large-scale building facade architectural cladding, high-level corporate rooftop signage, and interior executive reception 3D lettering.",
-                image: "/images/AGIGRAPHIX_WEBSITE_ASSETS/01_SIGNAGE/Non_Luminous/signage-non-luminous-029.webp",
-                slug: "mcb-corporate-hq",
-                gridClasses: "col-span-1 min-h-[280px] md:col-start-1 md:col-span-2 md:row-start-3 md:min-h-[300px] lg:col-start-1 lg:col-span-12 lg:row-start-3 lg:row-span-1 lg:min-h-[320px] xl:min-h-[340px]",
-                isLargeTitle: true,
-              },
-              {
-                number: "04",
-                title: "Indian Ocean Summit & Conferences",
-                category: "Events & Exhibitions · Institutional",
-                location: "SVICC, Mauritius",
-                description: "End-to-end design, fabrication, and installation of regional conference stage backdrops, dual pull-up banner totems, and registration counters.",
-                image: "/images/AGIGRAPHIX_WEBSITE_ASSETS/04_EVENTS_EXHIBITIONS/Backdrops/events-backdrop-006.webp",
-                slug: "tech-conference-exhibition",
-                gridClasses: "col-span-1 min-h-[250px] md:col-start-2 md:col-span-1 md:row-start-2 md:min-h-[250px] lg:col-start-8 lg:col-span-5 lg:row-start-2 lg:row-span-1 lg:min-h-[225px] xl:min-h-[235px]",
-                isLargeTitle: false,
-              },
-            ].map((work) => (
-              <Link
-                key={work.number}
-                href={`/work/${work.slug}`}
-                className={`group relative overflow-hidden rounded-xl bg-[#111111] border border-neutral-800 hover:border-[#E52525] transition-all duration-300 shadow-xl flex flex-col justify-between ${work.gridClasses}`}
-              >
-                {/* Authentic Agigraphix Photography */}
-                <div
-                  className="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105"
-                  style={{ backgroundImage: `url('${work.image}')` }}
-                  role="img"
-                  aria-label={work.title}
-                />
+          {/* Compact 4-Column Grid — Smaller Cards Fitting 8 Projects Cleanly */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {MOCK_PROJECTS.map((project, idx) => {
+              const numStr = String(idx + 1).padStart(2, "0");
+              return (
+                <Link
+                  key={project.id}
+                  href={`/work/${project.slug}`}
+                  className="group relative overflow-hidden rounded-xl bg-[#111111] border border-neutral-800 hover:border-[#E52525] transition-all duration-300 shadow-lg flex flex-col justify-between aspect-[4/3]"
+                >
+                  {/* Authentic Agigraphix Photography */}
+                  <div
+                    className="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105"
+                    style={{ backgroundImage: `url('${project.coverImage}')` }}
+                    role="img"
+                    aria-label={project.title}
+                  />
 
-                {/* Sophisticated Dark Gradient Scrim */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-black/20 group-hover:from-black group-hover:via-black/55 transition-colors duration-300 z-10" />
+                  {/* Dark Gradient Scrim */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-black/15 group-hover:from-black group-hover:via-black/50 transition-colors duration-300 z-10" />
 
-                {/* Subtle top indicator on hover */}
-                <div className="absolute top-0 left-0 right-0 h-[3px] bg-transparent group-hover:bg-[#E52525] transition-colors duration-300 z-20" />
+                  {/* Subtle top indicator on hover */}
+                  <div className="absolute top-0 left-0 right-0 h-[3px] bg-transparent group-hover:bg-[#E52525] transition-colors duration-300 z-20" />
 
-                {/* Card Header: Project Number and Location */}
-                <div className="relative z-20 p-5 sm:p-6 flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <span className="text-[#E52525] font-black text-sm sm:text-base tracking-widest font-mono">
-                      {work.number}
+                  {/* Card Header: Project Number and Location */}
+                  <div className="relative z-20 p-4 flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <span className="text-[#E52525] font-black text-xs tracking-widest font-mono">
+                        {numStr}
+                      </span>
+                      <span className="h-[2px] w-4 bg-[#E52525] group-hover:w-7 transition-all duration-300" />
+                    </div>
+                    <span className="text-white/60 text-[10px] font-bold tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                      {project.location.replace(", Mauritius", "")}
                     </span>
-                    <span className="h-[2px] w-6 bg-[#E52525] group-hover:w-10 transition-all duration-300" />
                   </div>
-                  <span className="text-white/50 text-xs font-bold tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300 hidden sm:inline-block">
-                    {work.location}
-                  </span>
-                </div>
 
-                {/* Card Footer: Category, Title, Description, and CTA */}
-                <div className="relative z-20 p-5 sm:p-6 flex flex-col justify-end">
-                  <p className="text-[#E52525] text-xs font-bold uppercase tracking-widest mb-1.5">
-                    {work.category}
-                  </p>
+                  {/* Card Footer: Category, Title, and CTA */}
+                  <div className="relative z-20 p-4 flex flex-col justify-end">
+                    <p className="text-[#E52525] text-[10px] font-bold uppercase tracking-widest mb-1">
+                      {project.category} &middot; {project.industry}
+                    </p>
 
-                  <h3
-                    className={`${
-                      work.isLargeTitle
-                        ? "text-2xl sm:text-3xl lg:text-4xl"
-                        : "text-lg sm:text-xl lg:text-2xl"
-                    } font-black uppercase tracking-tight text-white mb-1.5 sm:mb-2 leading-[1.05]`}
-                  >
-                    {work.title}
-                  </h3>
+                    <h3 className="text-sm sm:text-base font-black uppercase tracking-tight text-white mb-2 leading-tight line-clamp-2">
+                      {project.title}
+                    </h3>
 
-                  <p className="text-white/85 text-xs sm:text-sm font-normal leading-relaxed max-w-xl mb-3 sm:mb-4 line-clamp-2">
-                    {work.description}
-                  </p>
-
-                  <div className="inline-flex items-center text-xs sm:text-sm font-bold uppercase tracking-wider text-white group-hover:text-[#E52525] transition-colors duration-200">
-                    <span>View Project</span>
-                    <ArrowRight className="ml-1.5 w-4 h-4 text-[#E52525] group-hover:translate-x-2 transition-transform duration-200" />
+                    <div className="inline-flex items-center text-[11px] font-bold uppercase tracking-wider text-white/90 group-hover:text-[#E52525] transition-colors duration-200">
+                      <span>View Project</span>
+                      <ArrowRight className="ml-1 w-3.5 h-3.5 text-[#E52525] group-hover:translate-x-1.5 transition-transform duration-200" />
+                    </div>
                   </div>
-                </div>
-              </Link>
-            ))}
+                </Link>
+              );
+            })}
           </div>
 
           <div className="mt-8 md:hidden">
@@ -258,7 +207,7 @@ export default function Home() {
       </section>
 
       {/* 3. FINAL CTA & STATS — Fits exactly with footer in one viewport on desktop */}
-      <section className="relative min-h-0 md:h-[calc(100vh-140px)] flex flex-col justify-center items-center py-6 sm:py-8 bg-agigraphix-black text-center overflow-hidden">
+      <section className="relative min-h-0 md:h-[calc(100vh-120px)] flex flex-col justify-center items-center py-6 sm:py-8 bg-agigraphix-black text-center overflow-hidden">
         <div 
           className="absolute inset-0 z-0 bg-cover bg-center opacity-25 mix-blend-overlay"
           style={{ backgroundImage: "url('/images/AGIGRAPHIX_WEBSITE_ASSETS/01_SIGNAGE/Cut_Out_Letters/signage-cut-out-letters-009.webp')" }}

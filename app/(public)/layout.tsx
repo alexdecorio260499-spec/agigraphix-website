@@ -9,10 +9,10 @@ export default function PublicLayout({
 }>) {
   return (
     <>
-      <Suspense fallback={<div className="h-[88px] bg-agigraphix-black fixed top-0 left-0 right-0 z-50" />}>
+      <Suspense fallback={<div className="h-[60px] md:h-[64px] bg-agigraphix-black fixed top-0 left-0 right-0 z-50" />}>
         <Navbar />
       </Suspense>
-      <main className="flex-grow pt-[88px]">{children}</main>
+      <main className="flex-grow pt-[60px] md:pt-[64px]">{children}</main>
       <Footer />
     </>
   );
