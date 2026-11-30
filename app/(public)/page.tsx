@@ -37,19 +37,19 @@ export default function Home() {
   return (
     <>
       {/* 1. HERO SECTION */}
-      <section className="relative min-h-[calc(100vh-60px)] md:min-h-[calc(100vh-64px)] flex flex-col justify-between overflow-hidden bg-agigraphix-black text-white">
-        {/* Full-width Photographic Background: Agigraphix Headquarters (Flush top, zoomed out & fitted) */}
-        <div 
-          className="absolute inset-0 z-0 bg-[length:140%_auto] sm:bg-contain bg-top bg-no-repeat opacity-80 transition-opacity duration-700"
-          style={{ backgroundImage: "url('/images/agigraphix-headquarters-feathered.webp')" }}
-          aria-hidden="true"
-        />
-        {/* Subtle scrim behind text and smooth fade into bottom black without covering top building */}
-        <div className="absolute inset-0 z-0 bg-gradient-to-b from-black/15 via-black/35 to-agigraphix-black pointer-events-none" />
-        
-        <div className="container mx-auto px-6 max-w-7xl relative z-10 flex flex-col justify-between h-full flex-grow">
-          {/* Centered between Header (top) and Services Section (bottom) */}
-          <div className="flex-1 flex flex-col items-center justify-center py-6 sm:py-8 md:py-10">
+      <section className="relative min-h-[calc(100vh-72px)] md:min-h-[calc(100vh-76px)] flex flex-col justify-between overflow-hidden bg-agigraphix-black text-white">
+        {/* Upper Photographic Area: Spans flush from header down to the start of the services band */}
+        <div className="relative flex-1 flex flex-col items-center justify-center py-8 sm:py-10 md:py-12 overflow-hidden">
+          {/* Agigraphix Headquarters Photo: full width, gently stretched vertically on desktop to eliminate dark gap */}
+          <div 
+            className="absolute inset-0 z-0 bg-cover md:bg-[length:100%_100%] bg-top bg-no-repeat opacity-85 transition-opacity duration-700"
+            style={{ backgroundImage: "url('/images/agigraphix-headquarters-feathered.webp')" }}
+            aria-hidden="true"
+          />
+          {/* Balanced scrim behind text that blends cleanly into the black band starting above the services cards */}
+          <div className="absolute inset-0 z-0 bg-gradient-to-b from-black/20 via-black/30 via-75% to-agigraphix-black pointer-events-none" />
+
+          <div className="container mx-auto px-6 max-w-7xl relative z-10 w-full flex flex-col items-center">
             <div className="w-full max-w-3xl mx-auto text-center flex flex-col items-center">
               {/* Headline */}
               <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-black text-white tracking-tighter uppercase leading-[0.95] mb-3.5 text-center drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
@@ -68,9 +68,11 @@ export default function Home() {
               </p>
             </div>
           </div>
+        </div>
 
-          {/* Bottom: Four Compact Horizontal Service Cards */}
-          <div className="w-full pb-5 sm:pb-6 md:pb-8">
+        {/* Bottom Dark Band: Symmetrical top & bottom padding around the 4 service cards */}
+        <div className="relative z-10 w-full bg-agigraphix-black pt-6 sm:pt-7 md:pt-8 pb-6 sm:pb-7 md:pb-8">
+          <div className="container mx-auto px-6 max-w-7xl">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
               {HERO_SERVICES.map((service, idx) => (
                 <Link
