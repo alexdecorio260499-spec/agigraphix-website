@@ -145,8 +145,8 @@ export default async function CapabilityPage({
         </div>
       </section>
 
-      {/* 2. MAIN GALLERY SECTION */}
-      <section className="py-16 sm:py-20 lg:py-24 bg-white text-[#111111]">
+      {/* 2. MAIN GALLERY SECTION (1x4 Grid) */}
+      <section className="py-10 sm:py-12 lg:py-14 bg-white text-[#111111]">
         <div className="container mx-auto px-6 max-w-7xl">
           <CapabilityGalleryGrid
             images={images}
@@ -159,7 +159,7 @@ export default async function CapabilityPage({
 
       {/* 3. SIBLING CAPABILITIES NAVIGATION */}
       {relatedCapabilities.length > 0 && (
-        <section className="py-16 bg-neutral-50 border-t border-b border-gray-200">
+        <section className="py-12 sm:py-14 bg-neutral-50 border-t border-b border-gray-200">
           <div className="container mx-auto px-6 max-w-7xl">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-8 gap-4">
               <div>

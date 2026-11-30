@@ -19,7 +19,7 @@ export function CapabilityGalleryGrid({
   serviceName,
   serviceSlug,
 }: CapabilityGalleryGridProps) {
-  const [visibleCount, setVisibleCount] = useState<number>(20);
+  const [visibleCount, setVisibleCount] = useState<number>(4);
   const [activeModalIndex, setActiveModalIndex] = useState<number | null>(null);
 
   const displayedImages = useMemo(() => {
@@ -27,7 +27,7 @@ export function CapabilityGalleryGrid({
   }, [images, visibleCount]);
 
   const handleLoadMore = () => {
-    setVisibleCount((prev) => Math.min(prev + 16, images.length));
+    setVisibleCount((prev) => Math.min(prev + 4, images.length));
   };
 
   // Keyboard navigation & body scroll lock for lightbox
@@ -133,11 +133,11 @@ export function CapabilityGalleryGrid({
 
       {/* Load More Button */}
       {visibleCount < images.length && (
-        <div className="mt-12 text-center">
+        <div className="mt-8 text-center">
           <button
             type="button"
             onClick={handleLoadMore}
-            className="px-8 py-3.5 rounded-lg bg-neutral-900 hover:bg-[#E52525] text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors duration-200 inline-flex items-center gap-2 shadow-md cursor-pointer"
+            className="px-6 py-3 rounded-lg bg-neutral-900 hover:bg-[#E52525] text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors duration-200 inline-flex items-center gap-2 shadow-md cursor-pointer"
           >
             <span>Load More Projects ({images.length - visibleCount} remaining)</span>
             <ArrowRight className="w-4 h-4" />

@@ -2,6 +2,7 @@
 
 import { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { clsx } from "clsx";
@@ -47,8 +48,15 @@ function NavbarContent() {
       <div className="container mx-auto px-6 max-w-7xl">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="text-white text-2xl md:text-3xl font-black tracking-wider flex items-center">
-            AGI<span className="text-agigraphix-red">GRAPHIX</span>
+          <Link href="/" className="flex items-center group py-1" aria-label="Agigraphix Ltd Home">
+            <Image
+              src="/images/agigraphix-logo.svg"
+              alt="Agigraphix Ltd"
+              width={220}
+              height={40}
+              className="h-8 md:h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
+              priority
+            />
           </Link>
 
           {/* Desktop Navigation */}
@@ -120,8 +128,15 @@ function NavbarSkeleton() {
     <header className="fixed top-0 left-0 right-0 z-50 bg-agigraphix-black py-6">
       <div className="container mx-auto px-6 max-w-7xl">
         <div className="flex items-center justify-between">
-          <Link href="/" className="text-white text-2xl md:text-3xl font-black tracking-wider flex items-center">
-            AGI<span className="text-agigraphix-red">GRAPHIX</span>
+          <Link href="/" className="flex items-center group py-1" aria-label="Agigraphix Ltd Home">
+            <Image
+              src="/images/agigraphix-logo.svg"
+              alt="Agigraphix Ltd"
+              width={220}
+              height={40}
+              className="h-8 md:h-9 w-auto object-contain"
+              priority
+            />
           </Link>
           <nav className="hidden md:flex items-center space-x-10">
             {navLinks.map((link) => (
