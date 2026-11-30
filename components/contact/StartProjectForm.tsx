@@ -105,11 +105,11 @@ export function StartProjectForm() {
 
   if (isSubmitted) {
     return (
-      <div className="bg-[#111111] border border-[#262626] rounded-2xl p-8 sm:p-14 lg:p-16 text-center shadow-2xl relative overflow-hidden">
+      <div className="bg-white border border-gray-200 rounded-2xl p-8 sm:p-14 lg:p-16 text-center shadow-2xl relative overflow-hidden text-[#111111]">
         {/* Subtle red corner wash */}
-        <div className="absolute top-0 right-0 w-64 h-64 bg-[#E52525]/10 rounded-bl-full pointer-events-none blur-2xl" />
+        <div className="absolute top-0 right-0 w-64 h-64 bg-[#E52525]/5 rounded-bl-full pointer-events-none blur-2xl" />
 
-        <div className="w-16 h-16 rounded-2xl bg-[#E52525]/10 border border-[#E52525]/30 flex items-center justify-center text-[#E52525] mx-auto mb-6 shadow-md">
+        <div className="w-16 h-16 rounded-2xl bg-[#E52525]/10 border border-[#E52525]/20 flex items-center justify-center text-[#E52525] mx-auto mb-6 shadow-sm">
           <CheckCircle2 className="w-8 h-8" />
         </div>
 
@@ -117,11 +117,11 @@ export function StartProjectForm() {
           INQUIRY RECEIVED
         </span>
 
-        <h3 className="text-3xl sm:text-4xl font-black uppercase tracking-tight text-white mb-4">
+        <h3 className="text-3xl sm:text-4xl font-black uppercase tracking-tight text-[#111111] mb-4">
           THANK YOU, {name ? name.toUpperCase() : "CLIENT"}.
         </h3>
 
-        <p className="text-neutral-400 text-base max-w-md mx-auto leading-relaxed mb-8">
+        <p className="text-neutral-600 text-base max-w-md mx-auto leading-relaxed mb-8">
           We have received your project details. Our technical and production team in Rose-Hill will review your brief and contact you within 24 hours.
         </p>
 
@@ -129,7 +129,7 @@ export function StartProjectForm() {
           <button
             type="button"
             onClick={handleReset}
-            className="px-8 py-3.5 bg-[#1F1F1F] hover:bg-[#282828] text-white border border-[#333333] hover:border-[#E52525] font-bold text-xs uppercase tracking-wider rounded-xl transition-all cursor-pointer"
+            className="px-8 py-3.5 bg-[#111111] hover:bg-[#E52525] text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all cursor-pointer shadow-md"
           >
             Submit Another Project
           </button>
@@ -139,7 +139,7 @@ export function StartProjectForm() {
   }
 
   return (
-    <div className="bg-[#111111] border border-[#262626] rounded-2xl p-8 sm:p-10 lg:p-12 shadow-2xl relative overflow-hidden">
+    <div className="bg-white border border-gray-200 rounded-2xl p-8 sm:p-10 lg:p-12 shadow-2xl relative overflow-hidden text-[#111111]">
       {/* Subtle corner light wash */}
       <div className="absolute top-0 right-0 w-64 h-64 bg-[#E52525]/[0.03] rounded-bl-full pointer-events-none transition-all duration-500" />
 
@@ -147,7 +147,7 @@ export function StartProjectForm() {
         
         {/* 01 / SELECT SERVICE REQUIRED */}
         <div>
-          <label className="block text-xs font-mono font-bold uppercase tracking-widest text-neutral-300 mb-3.5">
+          <label className="block text-xs font-mono font-bold uppercase tracking-widest text-neutral-800 mb-3.5">
             01 / SELECT SERVICE REQUIRED *
           </label>
           <div className="flex flex-wrap gap-2.5 sm:gap-3">
@@ -160,8 +160,8 @@ export function StartProjectForm() {
                   onClick={() => setSelectedService(srv.id)}
                   className={`px-5 py-3 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-200 border inline-flex items-center gap-2 cursor-pointer ${
                     isSelected
-                      ? "bg-[#E52525] text-white border-[#E52525] shadow-lg shadow-red-950/40"
-                      : "bg-[#1B1B1B] text-neutral-300 border-[#2A2A2A] hover:border-[#444444] hover:text-white"
+                      ? "bg-[#E52525] text-white border-[#E52525] shadow-md shadow-red-500/20"
+                      : "bg-neutral-50 text-neutral-700 border-gray-200 hover:border-gray-400 hover:bg-neutral-100 hover:text-black"
                   }`}
                 >
                   {isSelected && <Check className="w-4 h-4 stroke-[3]" />}
@@ -174,7 +174,7 @@ export function StartProjectForm() {
 
         {/* 02 / CONTACT INFORMATION */}
         <div>
-          <label className="block text-xs font-mono font-bold uppercase tracking-widest text-neutral-300 mb-3.5">
+          <label className="block text-xs font-mono font-bold uppercase tracking-widest text-neutral-800 mb-3.5">
             02 / CONTACT INFORMATION *
           </label>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
@@ -185,7 +185,7 @@ export function StartProjectForm() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Full Name *"
-                className="w-full px-4.5 py-4 bg-[#1B1B1B] border border-[#2A2A2A] focus:border-[#E52525] focus:ring-1 focus:ring-[#E52525] rounded-xl text-white placeholder-neutral-500 text-sm sm:text-base outline-none transition-all"
+                className="w-full px-4.5 py-4 bg-neutral-50 border border-gray-200 focus:border-[#E52525] focus:bg-white focus:ring-1 focus:ring-[#E52525] rounded-xl text-[#111111] placeholder-neutral-400 text-sm sm:text-base outline-none transition-all"
               />
             </div>
             <div>
@@ -194,7 +194,7 @@ export function StartProjectForm() {
                 value={company}
                 onChange={(e) => setCompany(e.target.value)}
                 placeholder="Company / Organization"
-                className="w-full px-4.5 py-4 bg-[#1B1B1B] border border-[#2A2A2A] focus:border-[#E52525] focus:ring-1 focus:ring-[#E52525] rounded-xl text-white placeholder-neutral-500 text-sm sm:text-base outline-none transition-all"
+                className="w-full px-4.5 py-4 bg-neutral-50 border border-gray-200 focus:border-[#E52525] focus:bg-white focus:ring-1 focus:ring-[#E52525] rounded-xl text-[#111111] placeholder-neutral-400 text-sm sm:text-base outline-none transition-all"
               />
             </div>
             <div>
@@ -204,7 +204,7 @@ export function StartProjectForm() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Work Email Address *"
-                className="w-full px-4.5 py-4 bg-[#1B1B1B] border border-[#2A2A2A] focus:border-[#E52525] focus:ring-1 focus:ring-[#E52525] rounded-xl text-white placeholder-neutral-500 text-sm sm:text-base outline-none transition-all"
+                className="w-full px-4.5 py-4 bg-neutral-50 border border-gray-200 focus:border-[#E52525] focus:bg-white focus:ring-1 focus:ring-[#E52525] rounded-xl text-[#111111] placeholder-neutral-400 text-sm sm:text-base outline-none transition-all"
               />
             </div>
             <div>
@@ -214,7 +214,7 @@ export function StartProjectForm() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="Phone Number / WhatsApp *"
-                className="w-full px-4.5 py-4 bg-[#1B1B1B] border border-[#2A2A2A] focus:border-[#E52525] focus:ring-1 focus:ring-[#E52525] rounded-xl text-white placeholder-neutral-500 text-sm sm:text-base outline-none transition-all"
+                className="w-full px-4.5 py-4 bg-neutral-50 border border-gray-200 focus:border-[#E52525] focus:bg-white focus:ring-1 focus:ring-[#E52525] rounded-xl text-[#111111] placeholder-neutral-400 text-sm sm:text-base outline-none transition-all"
               />
             </div>
           </div>
@@ -222,7 +222,7 @@ export function StartProjectForm() {
 
         {/* 03 / ESTIMATED TIMELINE */}
         <div>
-          <label className="block text-xs font-mono font-bold uppercase tracking-widest text-neutral-300 mb-3.5">
+          <label className="block text-xs font-mono font-bold uppercase tracking-widest text-neutral-800 mb-3.5">
             03 / ESTIMATED TIMELINE
           </label>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -235,8 +235,8 @@ export function StartProjectForm() {
                   onClick={() => setSelectedTimeline(t.id)}
                   className={`py-3.5 px-3 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider text-center transition-all duration-200 border cursor-pointer ${
                     isSelected
-                      ? "bg-[#222222] text-white border-[#E52525] ring-1 ring-[#E52525] shadow-sm"
-                      : "bg-[#1B1B1B] text-neutral-400 border-[#2A2A2A] hover:border-[#444444] hover:text-white"
+                      ? "bg-[#111111] text-white border-[#111111] shadow-sm"
+                      : "bg-neutral-50 text-neutral-700 border-gray-200 hover:border-gray-400 hover:bg-neutral-100 hover:text-black"
                   }`}
                 >
                   {t.label}
@@ -248,7 +248,7 @@ export function StartProjectForm() {
 
         {/* 04 / PROJECT BRIEF & DIMENSIONS */}
         <div>
-          <label className="block text-xs font-mono font-bold uppercase tracking-widest text-neutral-300 mb-3.5">
+          <label className="block text-xs font-mono font-bold uppercase tracking-widest text-neutral-800 mb-3.5">
             04 / PROJECT BRIEF &amp; DIMENSIONS
           </label>
           <textarea
@@ -256,13 +256,13 @@ export function StartProjectForm() {
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Describe requirements, materials, dimensions, or site..."
-            className="w-full p-4.5 bg-[#1B1B1B] border border-[#2A2A2A] focus:border-[#E52525] focus:ring-1 focus:ring-[#E52525] rounded-xl text-white placeholder-neutral-500 text-sm sm:text-base outline-none transition-all resize-y leading-relaxed min-h-[140px]"
+            className="w-full p-4.5 bg-neutral-50 border border-gray-200 focus:border-[#E52525] focus:bg-white focus:ring-1 focus:ring-[#E52525] rounded-xl text-[#111111] placeholder-neutral-400 text-sm sm:text-base outline-none transition-all resize-y leading-relaxed min-h-[140px]"
           />
         </div>
 
         {/* 05 / ARTWORK & DRAWINGS (OPTIONAL) */}
         <div>
-          <label className="block text-xs font-mono font-bold uppercase tracking-widest text-neutral-300 mb-3.5">
+          <label className="block text-xs font-mono font-bold uppercase tracking-widest text-neutral-800 mb-3.5">
             05 / ARTWORK &amp; DRAWINGS (OPTIONAL)
           </label>
           
@@ -279,12 +279,12 @@ export function StartProjectForm() {
               onClick={() => fileInputRef.current?.click()}
               onDragOver={(e) => e.preventDefault()}
               onDrop={handleDrop}
-              className="border-2 border-dashed border-[#2E2E2E] hover:border-[#E52525]/70 rounded-xl p-8 sm:p-10 text-center bg-[#161616]/60 hover:bg-[#181818] transition-all cursor-pointer group"
+              className="border-2 border-dashed border-gray-300 hover:border-[#E52525] rounded-xl p-8 sm:p-10 text-center bg-neutral-50/70 hover:bg-neutral-50 transition-all cursor-pointer group"
             >
-              <div className="w-12 h-12 rounded-xl bg-black/60 border border-white/10 flex items-center justify-center text-white/70 group-hover:text-[#E52525] group-hover:border-[#E52525]/40 transition-all mx-auto mb-3.5 shadow-md">
+              <div className="w-12 h-12 rounded-xl bg-white border border-gray-200 flex items-center justify-center text-neutral-600 group-hover:text-[#E52525] group-hover:border-[#E52525]/40 transition-all mx-auto mb-3.5 shadow-xs">
                 <UploadCloud className="w-6 h-6" />
               </div>
-              <p className="text-white text-sm sm:text-base font-bold mb-1.5 group-hover:text-[#E52525] transition-colors">
+              <p className="text-[#111111] text-sm sm:text-base font-bold mb-1.5 group-hover:text-[#E52525] transition-colors">
                 Click to attach drawings or drop files
               </p>
               <p className="text-xs font-mono text-neutral-500">
@@ -292,13 +292,13 @@ export function StartProjectForm() {
               </p>
             </div>
           ) : (
-            <div className="flex items-center justify-between p-4 bg-[#1B1B1B] border border-[#2A2A2A] rounded-xl">
+            <div className="flex items-center justify-between p-4 bg-neutral-50 border border-gray-200 rounded-xl">
               <div className="flex items-center gap-3.5">
                 <div className="w-10 h-10 rounded-lg bg-[#E52525]/10 text-[#E52525] flex items-center justify-center shrink-0">
                   <FileText className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-white text-sm font-bold truncate max-w-[200px] sm:max-w-md">
+                  <p className="text-[#111111] text-sm font-bold truncate max-w-[200px] sm:max-w-md">
                     {file.name}
                   </p>
                   <p className="text-neutral-500 text-xs font-mono">
@@ -309,7 +309,7 @@ export function StartProjectForm() {
               <button
                 type="button"
                 onClick={() => setFile(null)}
-                className="p-2 text-neutral-400 hover:text-white hover:bg-neutral-800 rounded-lg transition-colors cursor-pointer"
+                className="p-2 text-neutral-400 hover:text-[#111111] hover:bg-neutral-200 rounded-lg transition-colors cursor-pointer"
                 aria-label="Remove attached file"
               >
                 <X className="w-4 h-4" />
@@ -323,7 +323,7 @@ export function StartProjectForm() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full py-4.5 sm:py-5 bg-[#E52525] hover:bg-red-700 text-white font-black text-sm sm:text-base uppercase tracking-widest rounded-xl transition-all duration-200 inline-flex items-center justify-center gap-3 shadow-xl shadow-red-950/40 hover:shadow-red-900/50 group cursor-pointer disabled:opacity-50"
+            className="w-full py-4.5 sm:py-5 bg-[#E52525] hover:bg-red-700 text-white font-black text-sm sm:text-base uppercase tracking-widest rounded-xl transition-all duration-200 inline-flex items-center justify-center gap-3 shadow-xl shadow-red-500/25 hover:shadow-red-600/35 group cursor-pointer disabled:opacity-50"
           >
             {isSubmitting ? (
               <>
